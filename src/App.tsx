@@ -12,6 +12,7 @@ import { CurrentlyExploring } from './components/CurrentlyExploring';
 import { LocalSeoServices } from './components/LocalSeoServices';
 import { ToolsIWorkWith } from './components/ToolsIWorkWith';
 import { switchTheme } from './utils/ink-theme';
+import { applyPageMetadata, getPageEntryBySlug } from './lib/seo/registry';
 
 const ProjectCaseStudy = lazy(() => import('./features/projects/ProjectCaseStudy'));
 // ABOUT-TRANSITION: feature flag, scrollState, and lazy imports (never imported when flag is false)
@@ -80,6 +81,10 @@ export const App: React.FC = () => {
       if (el) el.scrollIntoView({ behavior: 'auto' });
     });
   }, []);
+
+  useEffect(() => {
+    applyPageMetadata(getPageEntryBySlug(activeProjectSlug));
+  }, [activeProjectSlug]);
 
   useEffect(() => {
     const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
