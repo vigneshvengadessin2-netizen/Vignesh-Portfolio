@@ -1,0 +1,101 @@
+/* Retro 8-bit & 90s Arcade Effects */
+
+/* CRT Scanlines Overlay */
+.crt-overlay {
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: linear-gradient(
+    rgba(18, 16, 16, 0) 50%,
+    rgba(0, 0, 0, 0.25) 50%
+  );
+  background-size: 100% 4px;
+}
+
+/* Subtle CRT Flicker (disabled for reduced motion) */
+@keyframes crt-flicker {
+  0% { opacity: 0.98; }
+  50% { opacity: 1; }
+  100% { opacity: 0.97; }
+}
+
+.crt-flicker-active {
+  animation: crt-flicker 0.15s infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .crt-flicker-active {
+    animation: none !important;
+  }
+}
+
+/* Chunky Pixel Borders */
+.border-retro-4 {
+  border-width: 4px;
+  border-style: solid;
+}
+
+.border-retro-2 {
+  border-width: 2px;
+  border-style: solid;
+}
+
+/* Tactile Arcade Press-down */
+.press-down {
+  transition: transform 0.05s ease-in-out, box-shadow 0.05s ease-in-out;
+}
+
+.press-down:active:not(:disabled) {
+  transform: translate(3px, 3px);
+  box-shadow: 1px 1px 0px 0px rgba(0, 0, 0, 0.8) !important;
+}
+
+/* Arcade Blinking Text */
+@keyframes retro-blink {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+
+.animate-retro-blink {
+  animation: retro-blink 1s infinite steps(1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-retro-blink {
+    animation: none !important;
+    opacity: 1 !important;
+  }
+}
+
+/* Crisp Pixel Rendering */
+.pixelated {
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+/* Prevent accidental pull to refresh on mobile board canvases */
+.no-pull-refresh {
+  overscroll-behavior-y: contain;
+  touch-action: manipulation;
+}
+
+/* Custom Scrollbar for Retro Feel */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0d0722;
+  border-left: 2px solid #3c2975;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #3c2975;
+  border: 2px solid #1a1033;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #ff2e97;
+}

@@ -1,0 +1,16 @@
+{
+  "name": "FlipGame",
+  "short_name": "FlipGame",
+  "description": "Retro-themed online multiplayer game lobby where friends play together by sharing a room code.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0d0722",
+  "theme_color": "#1a1033",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

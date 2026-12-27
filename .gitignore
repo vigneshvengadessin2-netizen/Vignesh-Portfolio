@@ -1,0 +1,16 @@
+node_modules
+dist
+dist-ssr
+backup/
+*.local
+.env
+.env.*
+!.env.example
+.vercel
+*.log
+.DS_Store
+characters-source/
+test-results/
+playwright-report/
+blob-report/
+playwright/.cache/
