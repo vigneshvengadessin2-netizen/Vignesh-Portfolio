@@ -110,11 +110,8 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({
       `}</style>
 
       <div className="mx-auto w-full max-w-[1100px]">
-        {/* Header: Eyebrow + H2 + content.md intro */}
+        {/* Header: H2 + content.md intro */}
         <div className="mb-12 border-b border-[var(--hairline)] pb-8">
-          <p className="mb-3 text-[12px] font-bold uppercase tracking-[0.10em] text-[#6258B5] dark:text-[#F7F6FA]">
-            Selected work
-          </p>
           <h2
             id="projects-title"
             className="font-display text-[clamp(28px,6.8vw,34px)] font-bold leading-[1.12] tracking-[-0.03em] text-[var(--text-primary)] lg:text-[clamp(30px,3.8vw,48px)] lg:leading-[1.1] lg:tracking-[-0.035em]"

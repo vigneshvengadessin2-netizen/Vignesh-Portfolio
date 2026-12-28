@@ -55,6 +55,7 @@ export const Hero: React.FC<HeroProps> = ({
       <img
         src="/avatar.png"
         alt={`Portrait of ${PORTFOLIO.name}, SEO Executive`}
+        decoding="async"
         className="sr-only"
       />
       <p className="sr-only">
@@ -67,7 +68,7 @@ export const Hero: React.FC<HeroProps> = ({
         <div className="pointer-events-auto max-w-[540px]">
           <p
             data-hero-stagger="1"
-            className="mb-1.5 text-[11px] font-bold uppercase tracking-[0.10em] text-[#6258B5] dark:text-[#F7F6FA] sm:mb-2 sm:text-[12px]"
+            className="mb-1 text-[15px] font-semibold tracking-[-0.01em] text-[#6258B5] dark:text-[#A99BE0] sm:mb-1.5 sm:text-[17px]"
           >
             {PORTFOLIO.name}
           </p>

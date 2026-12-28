@@ -143,16 +143,13 @@ export const LocalSeoServices: React.FC<LocalSeoServicesProps> = ({
               : 'opacity 400ms ease-out, transform 400ms ease-out',
           }}
         >
-          <p className="mb-3 text-[12px] font-bold uppercase tracking-[0.10em] text-[#6258B5] dark:text-[#F7F6FA]">
-            Services
-          </p>
           <h2
             id="services-title"
             className="font-display text-[clamp(28px,6.8vw,34px)] font-bold leading-[1.12] tracking-[-0.03em] text-[var(--text-primary)] lg:text-[clamp(30px,3.8vw,48px)] lg:leading-[1.08] lg:tracking-[-0.035em]"
           >
             Local SEO Services
           </h2>
-          <p className="mt-4 max-w-[62ch] font-normal text-[clamp(16px,4vw,17px)] leading-[1.65] text-[var(--text-secondary)] lg:text-[18px]">
+          <p className="mt-4 max-w-[62ch] font-normal text-[clamp(16px,4vw,17px)] leading-[1.65] text-[var(--text-secondary)] [text-wrap:pretty] lg:text-[18px]">
             Practical optimisation strategies to improve local search visibility and help
             businesses reach nearby customers.
           </p>
@@ -200,15 +197,15 @@ export const LocalSeoServices: React.FC<LocalSeoServicesProps> = ({
                     />
                     <span>{service.title}</span>
                   </h3>
-                  <p className="mt-3 max-w-none text-[15px] font-normal leading-[1.65] text-[var(--text-secondary)] sm:max-w-[34ch]">
+                  <p className="mt-3 max-w-none text-[15px] font-normal leading-[1.65] text-[var(--text-secondary)] [text-wrap:pretty] sm:max-w-[34ch]">
                     {service.description}
                   </p>
                 </div>
 
-                {/* Large editorial watermark number */}
+                {/* Large editorial index number (WCAG AA compliant contrast) */}
                 <span
                   aria-hidden="true"
-                  className="pointer-events-none relative z-10 mt-6 self-end font-display text-[44px] font-extrabold leading-none tracking-[-0.04em] tabular-nums text-[#17171D]/[0.07] transition-colors duration-300 group-hover:text-[#17171D]/15 dark:text-[#F7F6FA]/[0.06] dark:group-hover:text-[#F7F6FA]/15"
+                  className="pointer-events-none relative z-10 mt-6 self-end font-display text-[44px] font-extrabold leading-none tracking-[-0.04em] tabular-nums text-[#767580] transition-colors duration-300 group-hover:text-[#17171D] dark:text-[#9695A3] dark:group-hover:text-[#F7F6FA]"
                 >
                   {service.index}
                 </span>

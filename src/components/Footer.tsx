@@ -54,10 +54,6 @@ export const Footer: React.FC<FooterProps> = ({ prefersReducedMotion, onNavigate
         className="relative w-full scroll-mt-[var(--nav-h)] bg-[#17171D] px-5 py-12 text-[#F7F6FA] sm:px-8 lg:px-12 lg:py-[104px]"
       >
         <div className="mx-auto flex w-full max-w-[1200px] flex-col items-start">
-          <p className="mb-3 text-[12px] font-bold uppercase tracking-[0.10em] text-[#F7F6FA]">
-            Contact
-          </p>
-
           <h2
             id="contact-title"
             className="font-display text-[clamp(28px,7.2vw,40px)] font-bold leading-[1.08] tracking-[-0.035em] text-[#F7F6FA] lg:text-[clamp(32px,5vw,56px)] lg:leading-[1.06] lg:tracking-[-0.04em]"

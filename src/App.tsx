@@ -382,7 +382,7 @@ export const App: React.FC = () => {
       <div className="hero-bg min-h-screen w-full text-[var(--text-primary)]">
         <a
           href="#main"
-          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[2000] focus:rounded-full focus:bg-[#6258B5] focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-[#F7F6FA] focus:outline-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F7F6FA]"
+          className="fixed left-4 top-4 z-[2000] -translate-y-24 rounded-full bg-[#6258B5] px-4 py-2 text-sm font-semibold text-[#F7F6FA] transition-transform focus:translate-y-0 focus:outline-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F7F6FA]"
         >
           Skip to main content
         </a>
@@ -467,7 +467,7 @@ export const App: React.FC = () => {
       <div className="hero-bg min-h-screen w-full text-[var(--text-primary)]">
         <a
           href="#main"
-          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[2000] focus:rounded-full focus:bg-[#6258B5] focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-[#F7F6FA] focus:outline-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F7F6FA]"
+          className="fixed left-4 top-4 z-[2000] -translate-y-24 rounded-full bg-[#6258B5] px-4 py-2 text-sm font-semibold text-[#F7F6FA] transition-transform focus:translate-y-0 focus:outline-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F7F6FA]"
         >
           Skip to main content
         </a>
@@ -532,7 +532,7 @@ export const App: React.FC = () => {
     <div ref={mainRef as React.RefObject<HTMLDivElement>} className="hero-bg min-h-screen w-full text-[var(--text-primary)]">
       <a
         href="#main"
-        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[2000] focus:rounded-full focus:bg-[#6258B5] focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-[#F7F6FA] focus:outline-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F7F6FA]"
+        className="fixed left-4 top-4 z-[2000] -translate-y-24 rounded-full bg-[#6258B5] px-4 py-2 text-sm font-semibold text-[#F7F6FA] transition-transform focus:translate-y-0 focus:outline-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F7F6FA]"
       >
         Skip to main content
       </a>

@@ -65,7 +65,7 @@ export const FlipGameLogo: React.FC<FlipGameLogoProps> = ({
         <span
           className={`
             font-arcade ${sizeConfig.text} tracking-tight font-black
-            text-transparent bg-clip-text bg-gradient-to-r from-retro-cyan via-white to-retro-pink
+            text-white
             drop-shadow-[2px_2px_0px_#ff2e97]
           `}
         >

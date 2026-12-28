@@ -104,7 +104,7 @@ html[data-theme='dark'] {
   z-index: 9999;
 }
 
-@keyframes gentle-chevron-bounce {
+@keyframes gentle-chevron-float {
   0%, 100% {
     transform: translateY(0);
     opacity: 0.72;
@@ -116,7 +116,7 @@ html[data-theme='dark'] {
 }
 
 .chevron-bounce {
-  animation: gentle-chevron-bounce 2s ease-in-out infinite;
+  animation: gentle-chevron-float 2.2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
 }
 
 @keyframes mobile-card-float {

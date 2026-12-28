@@ -5,7 +5,6 @@ import {
   Bug,
   GitBranch,
   Heart,
-  Layers,
   Mail,
   Orbit,
   Search,
@@ -127,10 +126,6 @@ export const ToolsIWorkWith: React.FC = () => {
     >
       <div className="mx-auto w-full max-w-[1200px]">
         <div className="mb-9 max-w-[720px] sm:mb-12">
-          <p className="mb-3 flex items-center gap-2 text-[12px] font-bold uppercase tracking-[0.10em] text-[#6258B5] dark:text-[#F7F6FA]">
-            <Layers className="h-3.5 w-3.5" aria-hidden="true" />
-            <span>Toolkit</span>
-          </p>
           <h2
             id="tools-title"
             className="font-display text-[clamp(28px,6.8vw,34px)] font-bold leading-[1.12] tracking-[-0.03em] text-[var(--text-primary)] lg:text-[clamp(30px,3.8vw,48px)] lg:leading-[1.1] lg:tracking-[-0.035em]"

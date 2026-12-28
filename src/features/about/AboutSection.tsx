@@ -58,10 +58,6 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ prefersReducedMotion
               : 'opacity 400ms ease-out, transform 400ms ease-out',
           }}
         >
-          <p className="mb-2.5 text-[12px] font-bold uppercase tracking-[0.10em] text-[#6258B5] dark:text-[#F7F6FA] lg:mb-3">
-            Story
-          </p>
-
           <h2
             id="about-title"
             className="mb-5 font-display text-[clamp(28px,6.8vw,34px)] font-bold leading-[1.12] tracking-[-0.03em] text-[var(--text-primary)] lg:mb-7 lg:text-[clamp(30px,3.8vw,48px)] lg:leading-[1.1] lg:tracking-[-0.035em]"
@@ -69,7 +65,7 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ prefersReducedMotion
             About Me
           </h2>
 
-          <div className="w-full max-w-none space-y-4 text-left font-normal tracking-normal text-[clamp(16px,4vw,17px)] leading-[1.65] text-[var(--text-secondary)] lg:max-w-[70ch] lg:space-y-5 lg:text-[18px] lg:leading-[1.7]">
+          <div className="w-full max-w-none space-y-4 text-left font-normal tracking-normal text-[clamp(16px,4vw,17px)] leading-[1.65] text-[var(--text-secondary)] [text-wrap:pretty] lg:max-w-[70ch] lg:space-y-5 lg:text-[18px] lg:leading-[1.7]">
             {ABOUT_PARAGRAPHS.map((paragraph, idx) => (
               <p key={idx}>{paragraph}</p>
             ))}

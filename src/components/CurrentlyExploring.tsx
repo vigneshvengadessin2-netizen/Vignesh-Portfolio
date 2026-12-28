@@ -69,9 +69,6 @@ export const CurrentlyExploring: React.FC<CurrentlyExploringProps> = ({
     >
       <div className="mx-auto w-full max-w-[1200px]">
         <div className="mb-10 max-w-[720px] sm:mb-12">
-          <p className="mb-3 text-[12px] font-bold uppercase tracking-[0.10em] text-[#6258B5] dark:text-[#F7F6FA]">
-            Learning
-          </p>
           <h2
             id="exploring-title"
             className="font-display text-[clamp(28px,6.8vw,34px)] font-bold leading-[1.12] tracking-[-0.03em] text-[var(--text-primary)] lg:text-[clamp(30px,3.8vw,48px)] lg:leading-[1.1] lg:tracking-[-0.035em]"
@@ -100,7 +97,7 @@ export const CurrentlyExploring: React.FC<CurrentlyExploringProps> = ({
               <h3 className="font-display text-[clamp(18px,4.8vw,22px)] font-bold leading-[1.22] tracking-[-0.02em] text-[var(--text-primary)] sm:text-[24px] sm:leading-[1.2]">
                 {topic.title}
               </h3>
-              <p className="mt-3 font-normal text-[clamp(15px,3.8vw,16px)] leading-[1.65] text-[var(--text-secondary)] sm:text-[16px]">
+              <p className="mt-3 font-normal text-[clamp(15px,3.8vw,16px)] leading-[1.65] text-[var(--text-secondary)] [text-wrap:pretty] sm:text-[16px]">
                 {topic.description}
               </p>
             </article>
