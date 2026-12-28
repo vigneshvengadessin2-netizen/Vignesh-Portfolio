@@ -56,6 +56,7 @@ html[data-theme='dark'] {
 :root[data-theme="dark"] {
   color-scheme: dark;
   --bg-page: #17171D;
+  --surface: #1E1E26;
   --bg-radial: none;
   --text-primary: #F7F6FA;
   --text-secondary: #D4D2DE;
@@ -118,8 +119,38 @@ html[data-theme='dark'] {
   animation: gentle-chevron-bounce 2s ease-in-out infinite;
 }
 
+@keyframes mobile-card-float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+.mobile-card-float {
+  animation: mobile-card-float 4s ease-in-out infinite;
+}
+
+/* Smooth lightweight theme transition on mobile (<768px) without brush sprite overlay */
+html.theme-mobile-fade body,
+html.theme-mobile-fade .hero-bg,
+html.theme-mobile-fade header,
+html.theme-mobile-fade section,
+html.theme-mobile-fade footer,
+html.theme-mobile-fade a,
+html.theme-mobile-fade p,
+html.theme-mobile-fade h1,
+html.theme-mobile-fade h2,
+html.theme-mobile-fade h3 {
+  transition: background-color 260ms cubic-bezier(0.22, 1, 0.36, 1),
+    color 260ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 260ms cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .chevron-bounce {
+  .chevron-bounce,
+  .mobile-card-float {
     animation: none;
   }
   body {

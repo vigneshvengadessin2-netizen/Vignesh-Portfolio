@@ -15,9 +15,11 @@
     "characters:pixelate": "tsx scripts/pixelate-characters.ts"
   },
   "dependencies": {
+    "@portabletext/react": "^4.0.3",
     "@react-three/drei": "^9.117.3",
     "@react-three/fiber": "^8.17.10",
     "@react-three/rapier": "^1.5.0",
+    "@sanity/client": "^8.18.0",
     "@supabase/supabase-js": "^2.49.1",
     "canvas-confetti": "^1.9.4",
     "chess.js": "^1.0.0-beta.9",

@@ -114,7 +114,7 @@ export const LocalSeoServices: React.FC<LocalSeoServicesProps> = ({
       ref={sectionRef}
       id="services"
       aria-labelledby="services-title"
-      className="hero-bg relative w-full scroll-mt-[var(--nav-h)] overflow-x-clip border-t border-[var(--hairline)] px-5 py-20 text-[var(--text-primary)] sm:px-8 lg:px-12 lg:py-[104px]"
+      className="hero-bg relative w-full scroll-mt-[var(--nav-h)] overflow-x-clip border-t border-[var(--hairline)] px-5 py-12 text-[var(--text-primary)] sm:px-8 lg:px-12 lg:py-[104px]"
     >
       <style>{`
         .service-card-spotlight {
@@ -134,7 +134,7 @@ export const LocalSeoServices: React.FC<LocalSeoServicesProps> = ({
       <div className="mx-auto w-full max-w-[1200px]">
         {/* Section Header */}
         <div
-          className="mb-14 max-w-[700px]"
+          className="mb-10 max-w-[700px] sm:mb-14"
           style={{
             opacity: inView ? 1 : 0,
             transform: inView ? 'translateY(0)' : 'translateY(14px)',
@@ -148,12 +148,11 @@ export const LocalSeoServices: React.FC<LocalSeoServicesProps> = ({
           </p>
           <h2
             id="services-title"
-            className="font-display font-bold leading-[1.08] tracking-[-0.035em] text-[var(--text-primary)]"
-            style={{ fontSize: 'clamp(30px, 3.8vw, 48px)' }}
+            className="font-display text-[clamp(28px,6.8vw,34px)] font-bold leading-[1.12] tracking-[-0.03em] text-[var(--text-primary)] lg:text-[clamp(30px,3.8vw,48px)] lg:leading-[1.08] lg:tracking-[-0.035em]"
           >
             Local SEO Services
           </h2>
-          <p className="mt-4 max-w-[62ch] text-[16px] leading-[1.65] text-[var(--text-secondary)] sm:text-[18px]">
+          <p className="mt-4 max-w-[62ch] font-normal text-[clamp(16px,4vw,17px)] leading-[1.65] text-[var(--text-secondary)] lg:text-[18px]">
             Practical optimisation strategies to improve local search visibility and help
             businesses reach nearby customers.
           </p>
@@ -193,7 +192,7 @@ export const LocalSeoServices: React.FC<LocalSeoServicesProps> = ({
 
                 <div className="relative z-10">
                   {/* Small icon beside heading + Description */}
-                  <h3 className="flex items-start gap-2.5 pr-4 font-display text-[20px] font-bold leading-[1.25] tracking-[-0.02em] text-[var(--text-primary)] sm:text-[21px]">
+                  <h3 className="flex items-start gap-2.5 pr-4 font-display text-[clamp(18px,4.5vw,20px)] font-bold leading-[1.25] tracking-[-0.02em] text-[var(--text-primary)] sm:text-[21px]">
                     <Icon
                       className="mt-[3px] h-[18px] w-[18px] shrink-0 text-[#6A6973] transition-colors duration-200 group-hover:text-[#17171D] dark:text-[#B8B6C6] dark:group-hover:text-[#F7F6FA]"
                       strokeWidth={1.8}
@@ -201,7 +200,7 @@ export const LocalSeoServices: React.FC<LocalSeoServicesProps> = ({
                     />
                     <span>{service.title}</span>
                   </h3>
-                  <p className="mt-3 max-w-[34ch] text-[15px] leading-[1.65] text-[var(--text-secondary)]">
+                  <p className="mt-3 max-w-none text-[15px] font-normal leading-[1.65] text-[var(--text-secondary)] sm:max-w-[34ch]">
                     {service.description}
                   </p>
                 </div>

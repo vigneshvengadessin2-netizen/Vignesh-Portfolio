@@ -425,43 +425,66 @@ export const GiantName: React.FC<GiantNameProps> = ({ prefersReducedMotion, isDa
   const showWebgl = !prefersReducedMotion && !webglFailed;
 
   return (
-    <div
-      ref={wrapperRef}
-      className="pointer-events-none relative w-full select-none overflow-visible"
-      style={{
-        height: 'clamp(74px, 11.5vw, 175px)',
-        perspective: '800px',
-      }}
-    >
+    <>
       {/* Accessible real DOM heading */}
       <p className="sr-only">{PORTFOLIO.name}</p>
 
-      {/* DOM flip-up letters (prerendered for no-JS/SEO, flips up at t=1.3s, crossfades to WebGL) */}
+      {/* Mobile (<768px): Two-line centered Figtree Bold name in #7167C9 */}
       <div
-        ref={domLettersRef}
         aria-hidden="true"
-        className="absolute inset-0 z-10 flex items-end justify-center font-display font-semibold leading-[1.1] tracking-[-0.03em] text-[var(--accent-lavender)] transition-[color,text-shadow] duration-500"
-        style={{
-          fontSize: syncedFontSizePx ? `${syncedFontSizePx}px` : 'clamp(2.2rem, 7.2vw, 7.8rem)',
-          paddingBottom: '11%',
-          textShadow: '2px 3px 0px var(--giant-shadow)',
-        }}
+        className="flex w-full select-none flex-col items-center justify-center px-3 pb-1 pt-1 text-center md:hidden"
       >
-        {LETTERS.map((letter, idx) => (
-          <span key={idx} className="giant-letter inline-block will-change-transform">
-            {letter === ' ' ? '\u00A0' : letter}
-          </span>
-        ))}
+        <span
+          className="block font-sans font-bold leading-[0.96] tracking-[-0.035em] text-[#7167C9]"
+          style={{ fontSize: 'clamp(42px, 13.4vw, 62px)' }}
+        >
+          Vignesh
+        </span>
+        <span
+          className="block font-sans font-bold leading-[1.02] tracking-[-0.035em] text-[#7167C9]"
+          style={{ fontSize: 'clamp(42px, 13.4vw, 62px)' }}
+        >
+          Vengadessin
+        </span>
       </div>
 
-      {/* Interactive WebGL liquid distortion canvas */}
-      {showWebgl && (
+      {/* Desktop/Tablet (>=768px): Unchanged WebGL liquid distortion & 3D flip-up display name */}
+      <div
+        ref={wrapperRef}
+        className="pointer-events-none relative hidden w-full select-none overflow-visible md:block"
+        style={{
+          height: 'clamp(74px, 11.5vw, 175px)',
+          perspective: '800px',
+        }}
+      >
+
+        {/* DOM flip-up letters (prerendered for no-JS/SEO, flips up at t=1.3s, crossfades to WebGL) */}
         <div
-          ref={canvasHostRef}
+          ref={domLettersRef}
           aria-hidden="true"
-          className="relative z-10 h-full w-full"
-        />
-      )}
-    </div>
+          className="absolute inset-0 z-10 flex items-end justify-center font-display font-semibold leading-[1.1] tracking-[-0.03em] text-[var(--accent-lavender)] transition-[color,text-shadow] duration-500"
+          style={{
+            fontSize: syncedFontSizePx ? `${syncedFontSizePx}px` : 'clamp(2.2rem, 7.2vw, 7.8rem)',
+            paddingBottom: '11%',
+            textShadow: '2px 3px 0px var(--giant-shadow)',
+          }}
+        >
+          {LETTERS.map((letter, idx) => (
+            <span key={idx} className="giant-letter inline-block will-change-transform">
+              {letter === ' ' ? '\u00A0' : letter}
+            </span>
+          ))}
+        </div>
+
+        {/* Interactive WebGL liquid distortion canvas */}
+        {showWebgl && (
+          <div
+            ref={canvasHostRef}
+            aria-hidden="true"
+            className="relative z-10 h-full w-full"
+          />
+        )}
+      </div>
+    </>
   );
 };

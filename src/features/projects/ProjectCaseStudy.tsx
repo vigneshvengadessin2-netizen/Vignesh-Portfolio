@@ -205,7 +205,7 @@ export const ProjectCaseStudy: React.FC<ProjectCaseStudyProps> = ({
   );
 
   return (
-    <main className="hero-bg min-h-screen w-full pb-24 pt-[calc(var(--nav-h)+32px)] text-[var(--text-primary)]">
+    <div className="hero-bg min-h-screen w-full pb-20 pt-[calc(var(--nav-h)+24px)] text-[var(--text-primary)] sm:pb-24 sm:pt-[calc(var(--nav-h)+32px)]">
       {/* Thin reading-progress line */}
       {!prefersReducedMotion && (
         <div
@@ -694,7 +694,7 @@ export const ProjectCaseStudy: React.FC<ProjectCaseStudyProps> = ({
           />
         </div>
       )}
-    </main>
+    </div>
   );
 };
 

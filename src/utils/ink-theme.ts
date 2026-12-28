@@ -64,8 +64,21 @@ export function switchTheme(apply: () => void): void {
   initInk();
   if (inkRunning) return;
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const isMobile = window.matchMedia('(max-width: 767px)').matches;
   const docAny = document as any;
   const supported = typeof docAny.startViewTransition === 'function';
+
+  // Mobile (<768px): smooth lightweight color crossfade (no stretched widescreen ink sprite covering content)
+  if (isMobile) {
+    const root = document.documentElement;
+    if (!reduce) {
+      root.classList.add('theme-mobile-fade');
+      window.setTimeout(() => root.classList.remove('theme-mobile-fade'), 320);
+    }
+    apply();
+    return;
+  }
+
   if (!supported || reduce || !inkReady) {
     console.warn(
       '[ink] skipped. supported=' +

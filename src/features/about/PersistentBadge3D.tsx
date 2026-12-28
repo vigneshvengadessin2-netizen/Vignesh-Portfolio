@@ -386,16 +386,17 @@ const PersistentLanyardScene: React.FC<PersistentLanyardSceneProps> = ({
   const isDarkRef = useRef(isDark);
   isDarkRef.current = isDark;
 
-  const isMobileInitial = typeof window !== 'undefined' ? window.innerWidth < 900 : false;
+  const isMobileInitial = typeof window !== 'undefined' ? window.innerWidth < 1024 : false;
 
   const computeAnchorTarget = (pVal: number, widthPx: number, heightPx: number) => {
-    const mobile = widthPx < 900;
+    const mobile = widthPx < 1024;
     const zDist = mobile ? 18.5 : 15.0;
     const halfH = zDist * Math.tan(THREE.MathUtils.degToRad(10));
     const halfW = halfH * (widthPx / Math.max(heightPx, 1));
 
     const heroX = mobile ? 0 : (0.58 - 0.5) * 2 * halfW;
-    const aboutX = mobile ? 0 : (0.76 - 0.5) * 2 * halfW;
+    const aboutTargetRatio = widthPx < 1280 ? 0.77 : 0.76;
+    const aboutX = mobile ? 0 : (aboutTargetRatio - 0.5) * 2 * halfW;
     const easedP = easeInOutCubic(pVal);
     const x = THREE.MathUtils.lerp(heroX, aboutX, easedP);
 
@@ -403,7 +404,7 @@ const PersistentLanyardScene: React.FC<PersistentLanyardSceneProps> = ({
     const lift = prefersReducedMotion ? 0 : Math.sin(Math.PI * pVal) * (0.07 * 2 * halfH);
     const y = baseAnchorY + lift;
 
-    return { x, y, mobile, halfH, halfW };
+    return { x, y, mobile, halfH, halfW, widthPx };
   };
 
   const initialAnchor = computeAnchorTarget(
@@ -658,7 +659,7 @@ const PersistentLanyardScene: React.FC<PersistentLanyardSceneProps> = ({
     const p = pRef.current;
 
     // 2. Compute anchor target every frame from current viewport size
-    const { x: targetAX, y: targetAY, mobile, halfH } = computeAnchorTarget(
+    const { x: targetAX, y: targetAY, mobile, halfH, widthPx } = computeAnchorTarget(
       p,
       state.size.width,
       state.size.height
@@ -690,11 +691,12 @@ const PersistentLanyardScene: React.FC<PersistentLanyardSceneProps> = ({
       z: 0,
     });
 
-    // Scale card larger in About (1.32x desktop, 0.92x mobile) while keeping top hole pinned to clasp
+    // Scale card larger in About (1.32x on >=1280px, 1.18x on 1024-1279px laptops so it stays clear of copy) while keeping top hole pinned to clasp
     if (cardVisualRef.current) {
+      const aboutScaleMax = widthPx < 1280 ? 1.18 : 1.32;
       const targetCardScale = mobile
         ? THREE.MathUtils.lerp(1.0, 0.92, easeInOutCubic(p))
-        : THREE.MathUtils.lerp(1.0, 1.32, easeInOutCubic(p));
+        : THREE.MathUtils.lerp(1.0, aboutScaleMax, easeInOutCubic(p));
       const s = THREE.MathUtils.lerp(cardVisualRef.current.scale.x, targetCardScale, 0.15);
       cardVisualRef.current.scale.set(s, s, s);
       cardVisualRef.current.position.y = 1.01 * (1 - s);
@@ -1214,7 +1216,7 @@ export const PersistentBadge3D: React.FC<PersistentBadge3DProps> = ({
   eventSource,
 }) => {
   const initialP = useMemo(() => computeInitialScrollProgress(), []);
-  const isMobile = typeof window !== 'undefined' ? window.innerWidth < 900 : false;
+  const isMobile = typeof window !== 'undefined' ? window.innerWidth < 1024 : false;
   const rootEventSource =
     typeof document !== 'undefined' ? document.documentElement : (eventSource.current ?? undefined);
   const wrapperRef = useRef<HTMLDivElement>(null);

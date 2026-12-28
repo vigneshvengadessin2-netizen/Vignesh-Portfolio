@@ -6,6 +6,7 @@ interface NavbarProps {
   isDark: boolean;
   onToggleTheme: () => void;
   isCaseStudy?: boolean;
+  isBlogPost?: boolean;
   onNavigateSection?: (id: string) => void;
 }
 
@@ -18,6 +19,7 @@ const NAV_LINKS = [
   { id: 'exploring', label: 'Exploring' },
   { id: 'tools', label: 'Tools' },
   { id: 'projects', label: 'Projects' },
+  { id: 'blog', label: 'Blog' },
   { id: 'contact', label: 'Contact' },
 ] as const;
 
@@ -26,12 +28,19 @@ export const Navbar: React.FC<NavbarProps> = ({
   isDark,
   onToggleTheme,
   isCaseStudy = false,
+  isBlogPost = false,
   onNavigateSection,
 }) => {
-  const [activeId, setActiveId] = useState<string>(isCaseStudy ? 'projects' : 'hero');
+  const [activeId, setActiveId] = useState<string>(
+    isBlogPost ? 'blog' : isCaseStudy ? 'projects' : 'hero'
+  );
   const [mobileOpen, setMobileOpen] = useState(false);
 
   useEffect(() => {
+    if (isBlogPost) {
+      setActiveId('blog');
+      return;
+    }
     if (isCaseStudy) {
       setActiveId('projects');
       return;
@@ -57,15 +66,20 @@ export const Navbar: React.FC<NavbarProps> = ({
 
     elements.forEach((el) => observer.observe(el));
     return () => observer.disconnect();
-  }, [isCaseStudy]);
+  }, [isCaseStudy, isBlogPost]);
 
   useEffect(() => {
     if (!mobileOpen) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') setMobileOpen(false);
     };
     window.addEventListener('keydown', onKeyDown);
-    return () => window.removeEventListener('keydown', onKeyDown);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener('keydown', onKeyDown);
+    };
   }, [mobileOpen]);
 
   const handleNavClick = (id: string) => {
@@ -96,7 +110,7 @@ export const Navbar: React.FC<NavbarProps> = ({
     >
       <nav
         aria-label="Primary Navigation"
-        className="mx-auto grid h-full max-w-[1280px] grid-cols-[1fr_auto_1fr] items-center gap-x-6 px-[clamp(16px,4vw,40px)]"
+        className="mx-auto grid h-full max-w-[1280px] grid-cols-[1fr_auto_1fr] items-center gap-x-3 px-4 sm:gap-x-6 sm:px-[clamp(16px,4vw,40px)]"
       >
         {/* Left: Brand */}
         <a
@@ -105,13 +119,13 @@ export const Navbar: React.FC<NavbarProps> = ({
             e.preventDefault();
             handleNavClick('hero');
           }}
-          className="justify-self-start whitespace-nowrap font-display text-[17px] font-bold tracking-[-0.02em] transition-opacity hover:opacity-80 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#A99BE0] max-[420px]:text-[15px]"
+          className="justify-self-start whitespace-nowrap font-display text-[17px] font-bold tracking-[-0.02em] transition-opacity hover:opacity-80 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#A99BE0] max-[420px]:text-[15.5px] max-[350px]:text-[14.5px]"
         >
           {BRAND_LABEL}
         </a>
 
-        {/* Center: truly centered links */}
-        <div className="hidden items-center gap-7 justify-self-center md:flex">
+        {/* Center: truly centered links (desktop >= 1024px so 768px never clips) */}
+        <div className="hidden items-center gap-7 justify-self-center lg:flex">
           {NAV_LINKS.map((link) => {
             const isActive = activeId === link.id;
             return (
@@ -133,8 +147,8 @@ export const Navbar: React.FC<NavbarProps> = ({
           })}
         </div>
 
-        {/* Right: Pill Theme Switch + Let's talk + Mobile Hamburger */}
-        <div className="flex items-center gap-3 justify-self-end">
+        {/* Right: Pill Theme Switch + Let's talk + Mobile/Tablet Hamburger */}
+        <div className="flex items-center gap-2 justify-self-end sm:gap-3">
           <button
             type="button"
             role="switch"
@@ -219,7 +233,7 @@ export const Navbar: React.FC<NavbarProps> = ({
               e.preventDefault();
               handleNavClick('contact');
             }}
-            className="hidden rounded-full bg-[#A99BE0] px-4 py-1.5 text-xs font-semibold text-[#0B0B10] transition-opacity hover:opacity-90 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#A99BE0] md:inline-flex"
+            className="hidden rounded-full bg-[#A99BE0] px-4 py-1.5 text-xs font-semibold text-[#0B0B10] transition-opacity hover:opacity-90 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#A99BE0] lg:inline-flex"
           >
             Let&apos;s talk
           </a>
@@ -230,52 +244,78 @@ export const Navbar: React.FC<NavbarProps> = ({
             aria-expanded={mobileOpen}
             aria-controls="mobile-menu"
             aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
-            className={`inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-[8px] md:hidden focus:outline-none focus-visible:ring-2 focus-visible:ring-[#A99BE0] ${toggleHoverClass}`}
+            className={`inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-[8px] lg:hidden focus:outline-none focus-visible:ring-2 focus-visible:ring-[#A99BE0] ${toggleHoverClass}`}
           >
-            {mobileOpen ? <X className="h-4 w-4" aria-hidden="true" /> : <Menu className="h-4 w-4" aria-hidden="true" />}
+            {mobileOpen ? <X className="h-5 w-5" aria-hidden="true" /> : <Menu className="h-5 w-5" aria-hidden="true" />}
           </button>
         </div>
       </nav>
 
-      {/* Mobile Full-Width Solid Panel */}
-      {mobileOpen && (
-        <div
-          id="mobile-menu"
-          className={`w-full border-b px-4 py-2 md:hidden ${navBgClass}`}
-        >
-          <div className="flex flex-col">
-            {NAV_LINKS.map((link) => {
-              const isActive = activeId === link.id;
-              return (
-                <a
-                  key={link.id}
-                  href={`/#${link.id}`}
-                  aria-current={isActive ? 'true' : undefined}
-                  onClick={(e) => {
-                    e.preventDefault();
-                    handleNavClick(link.id);
-                  }}
-                  className={`flex h-12 w-full items-center px-2 text-left text-sm font-medium ${
-                    isActive ? 'text-[#A99BE0] underline underline-offset-4' : inactiveLinkClass
-                  }`}
-                >
-                  {link.label}
-                </a>
-              );
-            })}
-            <a
-              href="/#contact"
-              onClick={(e) => {
-                e.preventDefault();
-                handleNavClick('contact');
-              }}
-              className="my-2 flex h-12 w-full items-center justify-center rounded-full bg-[#A99BE0] text-sm font-semibold text-[#0B0B10]"
-            >
-              Let&apos;s talk
-            </a>
-          </div>
+      {/* Mobile & Tablet (<1024px) Backdrop + Animated Panel */}
+      <div
+        aria-hidden={!mobileOpen}
+        onClick={() => setMobileOpen(false)}
+        className={`fixed inset-x-0 bottom-0 top-[var(--nav-h)] z-[998] bg-black/35 lg:hidden ${
+          mobileOpen ? 'pointer-events-auto opacity-100' : 'pointer-events-none opacity-0'
+        }`}
+        style={{
+          transition: prefersReducedMotion ? 'none' : 'opacity 220ms ease',
+        }}
+      />
+
+      <div
+        id="mobile-menu"
+        aria-hidden={!mobileOpen}
+        onClick={(e) => e.stopPropagation()}
+        className={`fixed inset-x-0 top-[var(--nav-h)] z-[999] max-h-[calc(100dvh-var(--nav-h))] overflow-y-auto border-b px-5 py-3 shadow-lg lg:hidden ${navBgClass} ${
+          mobileOpen ? 'pointer-events-auto visible opacity-100' : 'pointer-events-none invisible opacity-0'
+        }`}
+        style={{
+          transform: mobileOpen ? 'translateY(0)' : 'translateY(-10px)',
+          transition: prefersReducedMotion
+            ? 'none'
+            : 'opacity 220ms cubic-bezier(0.22, 1, 0.36, 1), transform 220ms cubic-bezier(0.22, 1, 0.36, 1), visibility 220ms',
+        }}
+      >
+        <div className="flex flex-col divide-y divide-[var(--hairline)]/40">
+          {NAV_LINKS.map((link) => {
+            const isActive = activeId === link.id;
+            return (
+              <a
+                key={link.id}
+                href={`/#${link.id}`}
+                tabIndex={mobileOpen ? 0 : -1}
+                aria-current={isActive ? 'true' : undefined}
+                onClick={(e) => {
+                  e.preventDefault();
+                  handleNavClick(link.id);
+                }}
+                className={`flex min-h-[48px] w-full items-center justify-between px-1 text-left text-[15px] font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#A99BE0] ${
+                  isActive ? 'font-semibold text-[#7167C9]' : inactiveLinkClass
+                }`}
+              >
+                <span>{link.label}</span>
+                {isActive && (
+                  <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-[#7167C9]" />
+                )}
+              </a>
+            );
+          })}
         </div>
-      )}
+        <div className="pt-3 pb-1">
+          <a
+            href="/#contact"
+            tabIndex={mobileOpen ? 0 : -1}
+            onClick={(e) => {
+              e.preventDefault();
+              handleNavClick('contact');
+            }}
+            className="flex min-h-[48px] w-full items-center justify-center rounded-full bg-[#A99BE0] text-[15px] font-semibold text-[#0B0B10] transition-opacity hover:opacity-90 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#A99BE0]"
+          >
+            Let&apos;s talk
+          </a>
+        </div>
+      </div>
     </header>
   );
 };

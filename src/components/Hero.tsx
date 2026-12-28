@@ -1,8 +1,10 @@
 import React, { Component, Suspense, lazy, useRef } from 'react';
 import { PORTFOLIO } from '../config/portfolio';
 import { GiantName } from './GiantName';
+import { MobileIdCard } from './MobileIdCard';
 
 const Badge3D = lazy(() => import('./Badge3D'));
+const MobileLanyardBadge = lazy(() => import('./MobileLanyardBadge'));
 
 interface ErrorBoundaryState {
   hasError: boolean;
@@ -47,7 +49,7 @@ export const Hero: React.FC<HeroProps> = ({
     <section
       ref={heroRef}
       aria-label="Portfolio Hero"
-      className="hero-bg relative flex h-[100dvh] min-h-[680px] w-full flex-col justify-between overflow-hidden pt-[var(--nav-h)]"
+      className="hero-bg relative flex min-h-[100dvh] w-full flex-col justify-between overflow-hidden pt-[var(--nav-h)] lg:h-[100dvh] lg:min-h-[680px]"
     >
       {/* Accessible avatar alt text and crawlable card contact info */}
       <img
@@ -61,74 +63,86 @@ export const Hero: React.FC<HeroProps> = ({
       </p>
 
       {/* Main Editorial Hero Content pinned top-left */}
-      <div className="pointer-events-none relative z-30 flex w-full flex-1 flex-col justify-start px-5 pt-6 sm:px-8 lg:px-10 lg:pt-8">
+      <div className="pointer-events-none relative z-30 flex w-full flex-none flex-col justify-start px-5 pt-4 sm:px-8 sm:pt-6 lg:flex-1 lg:px-10 lg:pt-8">
         <div className="pointer-events-auto max-w-[540px]">
           <p
             data-hero-stagger="1"
-            className="mb-2 text-[12px] font-bold uppercase tracking-[0.10em] text-[#6258B5] dark:text-[#F7F6FA]"
+            className="mb-1.5 text-[11px] font-bold uppercase tracking-[0.10em] text-[#6258B5] dark:text-[#F7F6FA] sm:mb-2 sm:text-[12px]"
           >
             {PORTFOLIO.name}
           </p>
 
           <h1
             data-hero-heading=""
-            className="font-display font-bold leading-[1.06] tracking-[-0.045em] text-[var(--text-primary)]"
-            style={{ fontSize: 'clamp(34px, 4.6vw, 60px)' }}
+            className="font-display text-[clamp(28px,7.5vw,38px)] font-bold leading-[1.08] tracking-[-0.04em] text-[var(--text-primary)] lg:text-[clamp(34px,4.6vw,60px)] lg:leading-[1.06] lg:tracking-[-0.045em]"
           >
             SEO Executive
           </h1>
         </div>
       </div>
 
-      {/* Center/Right: Lazy-loaded 3D Physics Lanyard Badge (ABOUT-TRANSITION: skipped when root PersistentBadge3D is active) */}
-      {!skipBadge && (
+      {/* Mobile & Tablet (<1024px): Interactive 3D physics lanyard + card cleanly below heading */}
+      <div className="relative z-20 flex min-h-[260px] w-full flex-1 items-stretch justify-center overflow-visible lg:hidden">
         <BadgeErrorBoundary>
-          <Suspense fallback={null}>
-            <Badge3D prefersReducedMotion={prefersReducedMotion} isDark={isDark} />
+          <Suspense fallback={<MobileIdCard prefersReducedMotion={prefersReducedMotion} isDark={isDark} />}>
+            <MobileLanyardBadge prefersReducedMotion={prefersReducedMotion} isDark={isDark} />
           </Suspense>
         </BadgeErrorBoundary>
+      </div>
+
+      {/* Desktop (>=1024px): Lazy-loaded 3D Physics Lanyard Badge (skipped when root PersistentBadge3D is active) */}
+      {!skipBadge && (
+        <div className="hidden lg:block">
+          <BadgeErrorBoundary>
+            <Suspense fallback={null}>
+              <Badge3D prefersReducedMotion={prefersReducedMotion} isDark={isDark} />
+            </Suspense>
+          </BadgeErrorBoundary>
+        </div>
       )}
 
       {/* Bottom: Giant Display Name anchored at bottom of viewport (NOT a second h1) */}
       <div
         data-hero-stagger="5"
-        className="pointer-events-none relative z-10 mt-auto flex w-full flex-col items-center pb-2"
+        className="pointer-events-none relative z-10 mt-auto flex w-full flex-col items-center pb-1 lg:pb-2"
       >
         <GiantName prefersReducedMotion={prefersReducedMotion} isDark={isDark} />
       </div>
 
-      {/* Bottom-centre double-chevron scroll indicator (above 3D canvas at z-30) */}
-      <button
-        type="button"
-        onClick={onScrollDown}
-        aria-label="Scroll down to About section"
-        className="pointer-events-auto absolute bottom-1.5 left-1/2 z-30 -translate-x-1/2 cursor-pointer rounded-full px-3 py-1 text-[var(--chevron-color)] transition-colors hover:text-[var(--text-primary)] focus:outline-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#6258B5]"
-      >
-        <svg
-          className="chevron-bounce"
-          width="16"
-          height="18"
-          viewBox="0 0 16 18"
-          fill="none"
-          xmlns="http://www.w3.org/2000/svg"
-          aria-hidden="true"
+      {/* Bottom-centre double-chevron scroll indicator: flow on mobile/tablet so it never touches GiantName, absolute on desktop */}
+      <div className="relative z-30 flex w-full justify-center pb-2.5 lg:pointer-events-none lg:absolute lg:bottom-1.5 lg:left-0 lg:right-0 lg:pb-0">
+        <button
+          type="button"
+          onClick={onScrollDown}
+          aria-label="Scroll down to About section"
+          className="pointer-events-auto inline-flex min-h-[36px] min-w-[44px] cursor-pointer items-center justify-center rounded-full px-3 py-1 text-[var(--chevron-color)] transition-colors hover:text-[var(--text-primary)] focus:outline-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#6258B5]"
         >
-          <path
-            d="M3 3.5L8 8.5L13 3.5"
-            stroke="currentColor"
-            strokeWidth="1.5"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          />
-          <path
-            d="M3 9.5L8 14.5L13 9.5"
-            stroke="currentColor"
-            strokeWidth="1.5"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          />
-        </svg>
-      </button>
+          <svg
+            className="chevron-bounce"
+            width="16"
+            height="18"
+            viewBox="0 0 16 18"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+            aria-hidden="true"
+          >
+            <path
+              d="M3 3.5L8 8.5L13 3.5"
+              stroke="currentColor"
+              strokeWidth="1.5"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+            <path
+              d="M3 9.5L8 14.5L13 9.5"
+              stroke="currentColor"
+              strokeWidth="1.5"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+          </svg>
+        </button>
+      </div>
     </section>
   );
 };

@@ -123,18 +123,17 @@ export const ToolsIWorkWith: React.FC = () => {
     <section
       id="tools"
       aria-labelledby="tools-title"
-      className="hero-bg relative w-full scroll-mt-[var(--nav-h)] border-t border-[var(--hairline)] px-5 py-16 text-[var(--text-primary)] sm:px-8 lg:px-12 lg:py-[104px]"
+      className="hero-bg relative w-full scroll-mt-[var(--nav-h)] border-t border-[var(--hairline)] px-5 py-12 text-[var(--text-primary)] sm:px-8 lg:px-12 lg:py-[104px]"
     >
       <div className="mx-auto w-full max-w-[1200px]">
-        <div className="mb-12 max-w-[720px]">
+        <div className="mb-9 max-w-[720px] sm:mb-12">
           <p className="mb-3 flex items-center gap-2 text-[12px] font-bold uppercase tracking-[0.10em] text-[#6258B5] dark:text-[#F7F6FA]">
             <Layers className="h-3.5 w-3.5" aria-hidden="true" />
             <span>Toolkit</span>
           </p>
           <h2
             id="tools-title"
-            className="font-display font-bold leading-[1.1] tracking-[-0.035em] text-[var(--text-primary)]"
-            style={{ fontSize: 'clamp(30px, 3.8vw, 48px)' }}
+            className="font-display text-[clamp(28px,6.8vw,34px)] font-bold leading-[1.12] tracking-[-0.03em] text-[var(--text-primary)] lg:text-[clamp(30px,3.8vw,48px)] lg:leading-[1.1] lg:tracking-[-0.035em]"
           >
             Tools I Work With
           </h2>
