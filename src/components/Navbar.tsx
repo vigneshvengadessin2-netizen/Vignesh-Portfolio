@@ -112,20 +112,32 @@ export const Navbar: React.FC<NavbarProps> = ({
         aria-label="Primary Navigation"
         className="mx-auto grid h-full max-w-[1280px] grid-cols-[1fr_auto_1fr] items-center gap-x-3 px-4 sm:gap-x-6 sm:px-[clamp(16px,4vw,40px)]"
       >
-        {/* Left: Brand */}
+        {/* Mobile/Tablet Left: Hamburger menu button */}
+        <button
+          type="button"
+          onClick={() => setMobileOpen((prev) => !prev)}
+          aria-expanded={mobileOpen}
+          aria-controls="mobile-menu"
+          aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
+          className={`col-start-1 row-start-1 inline-flex h-11 w-11 shrink-0 items-center justify-center justify-self-start rounded-[8px] lg:hidden focus:outline-none focus-visible:ring-2 focus-visible:ring-[#A99BE0] ${toggleHoverClass}`}
+        >
+          {mobileOpen ? <X className="h-5 w-5" aria-hidden="true" /> : <Menu className="h-5 w-5" aria-hidden="true" />}
+        </button>
+
+        {/* Brand: centered on mobile, left on desktop */}
         <a
           href="/#hero"
           onClick={(e) => {
             e.preventDefault();
             handleNavClick('hero');
           }}
-          className="justify-self-start whitespace-nowrap font-display text-[17px] font-bold tracking-[-0.02em] transition-opacity hover:opacity-80 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#A99BE0] max-[420px]:text-[15.5px] max-[350px]:text-[14.5px]"
+          className="col-start-2 row-start-1 justify-self-center whitespace-nowrap font-display text-[17px] font-bold tracking-[-0.02em] transition-opacity hover:opacity-80 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#A99BE0] max-[420px]:text-[15.5px] max-[350px]:text-[14.5px] lg:col-start-1 lg:justify-self-start"
         >
           {BRAND_LABEL}
         </a>
 
         {/* Center: truly centered links (desktop >= 1024px so 768px never clips) */}
-        <div className="hidden items-center gap-7 justify-self-center lg:flex">
+        <div className="hidden items-center gap-7 justify-self-center lg:col-start-2 lg:row-start-1 lg:flex">
           {NAV_LINKS.map((link) => {
             const isActive = activeId === link.id;
             return (
@@ -147,8 +159,8 @@ export const Navbar: React.FC<NavbarProps> = ({
           })}
         </div>
 
-        {/* Right: Pill Theme Switch + Let's talk + Mobile/Tablet Hamburger */}
-        <div className="flex items-center gap-2 justify-self-end sm:gap-3">
+        {/* Right: Pill Theme Switch + Let's talk */}
+        <div className="col-start-3 row-start-1 flex items-center gap-2 justify-self-end sm:gap-3">
           <button
             type="button"
             role="switch"
@@ -237,17 +249,6 @@ export const Navbar: React.FC<NavbarProps> = ({
           >
             Let&apos;s talk
           </a>
-
-          <button
-            type="button"
-            onClick={() => setMobileOpen((prev) => !prev)}
-            aria-expanded={mobileOpen}
-            aria-controls="mobile-menu"
-            aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
-            className={`inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-[8px] lg:hidden focus:outline-none focus-visible:ring-2 focus-visible:ring-[#A99BE0] ${toggleHoverClass}`}
-          >
-            {mobileOpen ? <X className="h-5 w-5" aria-hidden="true" /> : <Menu className="h-5 w-5" aria-hidden="true" />}
-          </button>
         </div>
       </nav>
 
